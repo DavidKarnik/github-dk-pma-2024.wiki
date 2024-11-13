@@ -7,7 +7,8 @@ Používá se pro ukládání citlivých dat, která nemají být dostupná jin�
 
 ## Základní kód
 
-`hghgh`
+`hghgh
+oooo`
 
 `// Zápis dat do interního úložiště`
 `String filename = "myfile";`
