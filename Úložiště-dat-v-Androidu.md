@@ -1,11 +1,11 @@
 # 1. Internal Storage
-## Popis
+### Popis
 Interní úložiště je prostor uložený na zařízení, ke kterému mají přístup pouze aplikace, které tyto soubory vytvořily. Data jsou soukromá a po odinstalaci aplikace se odstraní.
 
-## Použití
+### Použití
 Používá se pro ukládání citlivých dat, která nemají být dostupná jiným aplikacím.
 
-## Základní kód
+### Základní kód
 ```
 // Zápis dat do interního úložiště
 String filename = "myfile";
