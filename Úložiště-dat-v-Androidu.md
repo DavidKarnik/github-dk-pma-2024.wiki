@@ -87,6 +87,28 @@ Room je nadstavba nad SQLite, která poskytuje objektově-orientované API a zje
 Výhodné pro složitější aplikace, kde je potřeba použít SQL dotazy, ale s jednodušší správou databáze než přímo v SQLite.
 
 ### Základní kód
+```
+@Entity
+public class User {
+    @PrimaryKey
+    public int id;
+    public String name;
+}
+
+@Dao
+public interface UserDao {
+    @Insert
+    void insert(User user);
+
+    @Query("SELECT * FROM user WHERE id = :userId")
+    User getUserById(int userId);
+}
+
+@Database(entities = {User.class}, version = 1)
+public abstract class AppDatabase extends RoomDatabase {
+    public abstract UserDao userDao();
+}
+```
 
 # 5. Content Providers
 ### Popis
@@ -96,6 +118,19 @@ Content Providers umožňují sdílet data mezi aplikacemi, přičemž poskytuj�
 Používá se k bezpečnému sdílení dat mezi aplikacemi.
 
 ### Základní kód
+```
+// Načítání kontaktů
+Cursor cursor = getContentResolver().query(
+        ContactsContract.Contacts.CONTENT_URI,
+        null, null, null, null);
+if (cursor != null) {
+    while (cursor.moveToNext()) {
+        String contactName = cursor.getString(cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME));
+        // Zpracování kontaktu
+    }
+    cursor.close();
+}
+```
 
 # 6. DataStore
 ### Popis
@@ -105,6 +140,24 @@ DataStore je moderní řešení od Google pro ukládání jednoduchých dat. Pod
 Preferované pro ukládání nastavení aplikace a jednoduchých dat, která nevyžadují komplexní struktury.
 
 ### Základní kód (Preferences DataStore)
+```
+// Inicializace DataStore
+private DataStore<Preferences> dataStore = PreferenceDataStoreFactory.create(
+    () -> getApplicationContext().getDataStoreFile("settings")
+);
+
+// Ukládání dat
+void saveSetting(String key, String value) {
+    dataStore.edit(preferences -> {
+        preferences.set(stringPreferencesKey(key), value);
+    });
+}
+
+// Načítání dat
+Flow<String> getSetting(String key) {
+    return dataStore.data().map(preferences -> preferences.get(stringPreferencesKey(key)));
+}
+```
 
 # 7. Cloud-based Storage
 ### Popis
@@ -114,3 +167,18 @@ Cloudové úložiště umožňuje ukládání dat na vzdálené servery, což us
 Ideální pro sdílení dat mezi více zařízeními a synchronizaci uživatelských dat.
 
 ### Základní kód (Firebase Cloud Storage)
+```
+// Nahrávání souboru na Firebase Cloud Storage
+FirebaseStorage storage = FirebaseStorage.getInstance();
+StorageReference storageRef = storage.getReference();
+StorageReference fileRef = storageRef.child("uploads/myfile.txt");
+
+byte[] data = "Hello, Cloud!".getBytes();
+fileRef.putBytes(data)
+    .addOnSuccessListener(taskSnapshot -> {
+        // Soubor nahrán úspěšně
+    })
+    .addOnFailureListener(e -> {
+        // Chyba při nahrávání
+    });
+```
