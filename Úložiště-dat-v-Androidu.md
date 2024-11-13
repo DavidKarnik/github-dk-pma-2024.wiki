@@ -6,8 +6,6 @@ Interní úložiště je prostor uložený na zařízení, ke kterému mají př
 Používá se pro ukládání citlivých dat, která nemají být dostupná jiným aplikacím.
 
 ## Základní kód
-<pre> ```java // Zápis dat do interního úložiště String filename = "myfile"; String fileContents = "Hello, world!"; try (FileOutputStream fos = openFileOutput(filename, Context.MODE_PRIVATE)) { fos.write(fileContents.getBytes()); } catch (IOException e) { e.printStackTrace(); } // Čtení dat z interního úložiště try (FileInputStream fis = openFileInput(filename)) { int c; StringBuilder temp = new StringBuilder(); while ((c = fis.read()) != -1) { temp.append((char) c); } String data = temp.toString(); } catch (IOException e) { e.printStackTrace(); } ``` </pre>
-
 ```
 // Zápis dat do interního úložiště
 String filename = "myfile";
@@ -39,7 +37,17 @@ Externí úložiště umožňuje ukládat data, která mohou být přístupná i
 Ukládá se zde multimediální obsah, dokumenty nebo jiné velké soubory.
 
 ## Základní kód
-
+```
+// Kontrola dostupnosti externího úložiště
+if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
+    File file = new File(getExternalFilesDir(null), "myfile.txt");
+    try (FileOutputStream fos = new FileOutputStream(file)) {
+        fos.write("Hello, external world!".getBytes());
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
+```
 
 # 3. SQLite
 ## Popis
@@ -49,6 +57,27 @@ SQLite je vestavěná relační databáze pro ukládání strukturovaných dat. 
 Vhodné pro ukládání datových struktur, jako jsou seznamy nebo tabulky.
 
 ## Základní kód
+```
+public class MyDatabaseHelper extends SQLiteOpenHelper {
+    private static final String DATABASE_NAME = "MyDatabase.db";
+    private static final int DATABASE_VERSION = 1;
+
+    public MyDatabaseHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE my_table (id INTEGER PRIMARY KEY, name TEXT)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS my_table");
+        onCreate(db);
+    }
+}
+```
 
 # 4. Room Database
 ## Popis
