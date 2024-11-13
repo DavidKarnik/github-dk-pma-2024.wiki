@@ -8,6 +8,29 @@ Používá se pro ukládání citlivých dat, která nemají být dostupná jin�
 ## Základní kód
 <pre> ```java // Zápis dat do interního úložiště String filename = "myfile"; String fileContents = "Hello, world!"; try (FileOutputStream fos = openFileOutput(filename, Context.MODE_PRIVATE)) { fos.write(fileContents.getBytes()); } catch (IOException e) { e.printStackTrace(); } // Čtení dat z interního úložiště try (FileInputStream fis = openFileInput(filename)) { int c; StringBuilder temp = new StringBuilder(); while ((c = fis.read()) != -1) { temp.append((char) c); } String data = temp.toString(); } catch (IOException e) { e.printStackTrace(); } ``` </pre>
 
+```
+// Zápis dat do interního úložiště
+String filename = "myfile";
+String fileContents = "Hello, world!";
+try (FileOutputStream fos = openFileOutput(filename, Context.MODE_PRIVATE)) {
+    fos.write(fileContents.getBytes());
+} catch (IOException e) {
+    e.printStackTrace();
+}
+
+// Čtení dat z interního úložiště
+try (FileInputStream fis = openFileInput(filename)) {
+    int c;
+    StringBuilder temp = new StringBuilder();
+    while ((c = fis.read()) != -1) {
+        temp.append((char) c);
+    }
+    String data = temp.toString();
+} catch (IOException e) {
+    e.printStackTrace();
+}
+```
+
 # 2. External Storage
 ## Popis
 Externí úložiště umožňuje ukládat data, která mohou být přístupná i jinými aplikacemi nebo přenositelná mezi zařízeními. Obvykle se používá pro větší soubory, které nemusí být soukromé.
