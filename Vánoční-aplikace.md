@@ -31,12 +31,22 @@ Aplikace je rozdělena do tří hlavních aktivit:
 
 #### Příklad logiky
 ```kotlin
-// Pseudokód pro logiku spárování karet
-if (firstCard.image == secondCard.image) {
-    keepCardsFlipped()
-} else {
-    flipCardsBack()
-}
+// Část kódu pro logiku spárování karet
+    private fun checkMatch() {
+        val firstTile = flippedTiles[0]
+        val secondTile = flippedTiles[1]
+
+        if (firstTile.background.constantState == secondTile.background.constantState) {
+            revealedTiles.add(firstTile)
+            revealedTiles.add(secondTile)
+            Toast.makeText(this, "Pár nalezen!", Toast.LENGTH_SHORT).show()
+        } else {
+            firstTile.setBackgroundResource(R.drawable.tile_back)
+            secondTile.setBackgroundResource(R.drawable.tile_back)
+        }
+
+        flippedTiles.clear()
+    }
 ```
 
 ### Vánoční Kvíz
@@ -65,8 +75,9 @@ Možnosti:
 src/
 ├── main/
 │   ├── MainActivity.kt   # Hlavní menu
-│   ├── PexesoActivity.kt # Logika hry Pexeso
-│   ├── QuizActivity.kt   # Logika Vánočního Kvízu
+│   ├── ImageGameActivity.kt # Logika hry Pexeso
+│   ├── QuizGameActivity.kt   # Logika Vánočního Kvízu
+│   ├── TileAdapter.kt   # Adaptér pro vykreslení recyclerview v main aktivitě
 ├── resources/
 │   ├── drawable/         # Obrázky a grafické prvky
 │   ├── layout/           # XML soubory pro rozvržení UI
