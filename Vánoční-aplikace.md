@@ -84,7 +84,7 @@ src/
 
 1. Klonujte repozitář:
    ```bash
-   git clone https://github.com/your-username/android-christmas-app.git
+   git clone https://github.com/DavidKarnik/github-dk-pma-2024.git
    ```
 2. Otevřete projekt v Android Studiu.
 3. Sestavte projekt pomocí Gradle.
@@ -93,22 +93,12 @@ src/
 ---
 
 ## Budoucí vylepšení
-- Přidání dalších vánočních her do aplikace.
-- Zavedení obtížnostních útravní pro Pexeso.
+- Přidání dalších vánočních her do aplikace. <- lehké přidání pomocí templatu, který jsem vytvořil
+- Zavedení obtížnostních úrovní pro Pexeso (rozšíření).
 - Rozšíření Kvízu o další otázky.
-- Implementace žebříčku nejlepších výsledků.
-
----
-
-## Jak přispěvat
-Uvítáme příspěvky! Neváhejte otevřít problémy nebo zaslat pull requesty s vylepšeními či novými funkcemi.
+- Implementace žebříčku nejlepších výsledků. <- možná on-line databáze
 
 ---
 
 ## Licence
 Tento projekt je licencován pod [MIT Licencí](LICENSE).
-
----
-
-## Kontakt
-Pro dotazy nebo zpětnou vazbu prosím kontaktujte vývojáře na emailu your-email@example.com.
