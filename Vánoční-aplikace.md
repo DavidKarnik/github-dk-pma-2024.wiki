@@ -32,21 +32,21 @@ Aplikace je rozdělena do tří hlavních aktivit:
 #### Příklad logiky
 ```kotlin
 // Část kódu pro logiku spárování karet
-    private fun checkMatch() {
-        val firstTile = flippedTiles[0]
-        val secondTile = flippedTiles[1]
+private fun checkMatch() {
+    val firstTile = flippedTiles[0]
+    val secondTile = flippedTiles[1]
 
-        if (firstTile.background.constantState == secondTile.background.constantState) {
-            revealedTiles.add(firstTile)
-            revealedTiles.add(secondTile)
-            Toast.makeText(this, "Pár nalezen!", Toast.LENGTH_SHORT).show()
-        } else {
-            firstTile.setBackgroundResource(R.drawable.tile_back)
-            secondTile.setBackgroundResource(R.drawable.tile_back)
-        }
-
-        flippedTiles.clear()
+    if (firstTile.background.constantState == secondTile.background.constantState) {
+        revealedTiles.add(firstTile)
+        revealedTiles.add(secondTile)
+        Toast.makeText(this, "Pár nalezen!", Toast.LENGTH_SHORT).show()
+    } else {
+        firstTile.setBackgroundResource(R.drawable.tile_back)
+        secondTile.setBackgroundResource(R.drawable.tile_back)
     }
+
+    flippedTiles.clear()
+}
 ```
 
 ### Vánoční Kvíz
