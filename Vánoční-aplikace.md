@@ -1,6 +1,6 @@
 # Android Vánoční Aplikace Wiki
 
-Vítejte v dokumentaci k **Android Vánoční Aplikaci**! Tato aplikace byla vytvořena v jazyce Kotlin a nabízí dvě zábavné hry s vánoční tématikou: **Pexeso** a **Vánoční Kvíz**.
+Tato aplikace byla vytvořena v jazyce Kotlin a nabízí dvě hry s vánoční tématikou: **Pexeso** a **Vánoční Kvíz**.
 
 ## Funkce
 - **Dvě Aktivity:**
@@ -13,8 +13,8 @@ Vítejte v dokumentaci k **Android Vánoční Aplikaci**! Tato aplikace byla vyt
 Aplikace je rozdělena do tří hlavních aktivit:
 
 1. **Hlavní Aktivita:** Počáteční obrazovka aplikace, odkud lze spustit jednotlivé hry.
-2. **Aktivita Pexeso:** Paměťová hra s mřížkou 3x3, která obsahuje 4 odpovídající páry a jednu kartu Grinche.
-3. **Aktivita Kvíz:** Deset otázek na téma Vánoc s možností výběru z tří odpovědí.
+2. **Aktivita Pexeso:** Paměťová hra s mřížkou 3x3, která obsahuje 4 páry a jednu kartu Grinche.
+3. **Aktivita Kvíz:** Deset otázek na téma Vánoc s možností výběru ze tří odpovědí.
 
 ---
 
@@ -22,9 +22,9 @@ Aplikace je rozdělena do tří hlavních aktivit:
 
 ### Pexeso
 - **Mřížka:** 3x3 (4 páry a 1 karta Grinche).
-- **Cíl:** Spárovat všechny páry a vyhrát hru.
+- **Cíl:** Najít všechny páry a tím vyhrát hru.
 - **Průběh hry:**
-  - Hrač otáčí dvě karty najednou.
+  - Hráč otáčí vždy dvě karty.
   - Pokud se karty shodují, zůstanou otočené.
   - Pokud se karty neshodují, po krátké prodlevě se otočí zpět obrazem dolů.
 - **Podmínka vítězství:** Po spárování všech párů se zobrazí zpráva o vítězství.
